@@ -1,0 +1,11 @@
+{
+	"name": "roboad",
+	"version": "0.1.0",
+	"description": "Audit a public homepage for SEO and AI search readiness. Prioritize fixes and verify changes.",
+	"mcpServers": {
+		"roboad": {
+			"type": "http",
+			"url": "https://mcp.roboad.ai/mcp"
+		}
+	}
+}

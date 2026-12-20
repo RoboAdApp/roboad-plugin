@@ -1,0 +1,16 @@
+{
+	"name": "roboad-plugins",
+	"owner": {
+		"name": "M Powered Ventures"
+	},
+	"metadata": {
+		"description": "Public zero-auth RoboAd site scan plugins for SEO, GEO/AEO, and Agentic Readiness audits."
+	},
+	"plugins": [
+		{
+			"name": "roboad",
+			"source": "./",
+			"description": "Audit a public homepage for SEO and AI search readiness. Prioritize fixes and verify changes."
+		}
+	]
+}

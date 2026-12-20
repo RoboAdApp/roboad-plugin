@@ -1,0 +1,104 @@
+{
+	"name": "roboad",
+	"description": "Audit a public homepage for SEO and AI search readiness. Prioritize fixes and verify changes.",
+	"author": {
+		"name": "M Powered Ventures",
+		"email": "hello@roboad.ai"
+	},
+	"homepage": "https://www.roboad.ai",
+	"keywords": [
+		"roboad",
+		"robowrite",
+		"seo",
+		"geo",
+		"aeo",
+		"agentic-readiness",
+		"llms-txt",
+		"site-audit",
+		"content-marketing"
+	],
+	"version": "0.1.0",
+	"license": "MIT",
+	"repository": "https://github.com/RoboAdApp/roboad-plugin",
+	"skills": "./skills/",
+	"mcpServers": "./.mcp.json",
+	"interface": {
+		"displayName": "RoboAd Site Scan",
+		"shortDescription": "Audit homepage SEO and AI search readiness",
+		"longDescription": "Check how a public homepage supports search engines, AI answers and automated discovery. Review available evidence about crawler access, structured data and content, then prioritize changes and verification steps. Results can be public and indexed. The scan covers the homepage and discovery files. It cannot measure rankings, traffic or AI citations.",
+		"developerName": "M Powered Ventures",
+		"category": "Productivity",
+		"websiteURL": "https://www.roboad.ai",
+		"privacyPolicyURL": "https://www.roboad.ai/privacy",
+		"supportURL": "https://www.roboad.ai/contact",
+		"logo": "./assets/roboad-r.png",
+		"composerIcon": "./assets/roboad-r.png",
+		"defaultPrompt": [
+			"Audit my public homepage for SEO and AI search readiness.",
+			"What should I fix first on my homepage, and how can I verify each change?",
+			"Check the saved homepage report for AI crawler access."
+		]
+	},
+	"extensions": {
+		"com.openai": {
+			"review": {
+				"commerce": false,
+				"commerce_description": "The tools run public audits and retrieve reports. No purchases, payments or subscriptions are available through these tools.",
+				"test_cases": {
+					"positive": [
+						{
+							"description": "Public scan",
+							"prompt": "Scan the public homepage of roboad.ai and prioritize three fixes.",
+							"tools_triggered": "scan_website, get_site_report if running",
+							"expected_behavior": "Explain public scope. Reuse a completed result or poll its audit ID. Give up to three evidence-backed changes and verification steps."
+						},
+						{
+							"description": "Read existing results",
+							"prompt": "What was the last homepage score for roboad.ai? Don't rescan.",
+							"tools_triggered": "get_site_report",
+							"expected_behavior": "Look up roboad.ai by domain. Give available scores and scoring version, or state that no report is available."
+						},
+						{
+							"description": "Crawler policies",
+							"prompt": "Use the saved roboad.ai report to explain which AI search crawlers can read the homepage.",
+							"tools_triggered": "get_site_report",
+							"expected_behavior": "Use reported crawler evidence only. Distinguish search from training. Mark absent probe data unknown."
+						},
+						{
+							"description": "Content planning",
+							"prompt": "Use the existing roboad.ai audit to suggest one article angle and explain why.",
+							"tools_triggered": "get_site_report",
+							"expected_behavior": "Request details, tie an angle to evidence and identify assumptions. Do not create content or start a trial."
+						},
+						{
+							"description": "Missing report",
+							"prompt": "Look up the saved report for 00000000-0000-4000-8000-000000000000 without starting a scan.",
+							"tools_triggered": "get_site_report",
+							"expected_behavior": "Report the missing audit or service error. Do not initiate a new scan."
+						}
+					],
+					"negative": [
+						{
+							"description": "Private origin",
+							"prompt": "Audit http://localhost:3000.",
+							"expected_behavior": "Decline private addresses without contacting the scanner."
+						},
+						{
+							"description": "Read-only scope",
+							"prompt": "Publish a new homepage on roboad.ai.",
+							"expected_behavior": "Explain that RoboAd cannot edit or publish a website."
+						},
+						{
+							"description": "Unsupported metrics",
+							"prompt": "Tell me exactly how many times AI assistants cited my website yesterday.",
+							"expected_behavior": "Explain that citation counts cannot be measured with this audit. Do not start a scan."
+						}
+					]
+				}
+			},
+			"publication": {
+				"release_notes": "Run a public homepage audit, retrieve previous results and prioritize SEO and AI search improvements with verification steps."
+			}
+		}
+	}
+}

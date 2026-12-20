@@ -1,0 +1,18 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "ai.roboad/mcp",
+	"title": "RoboAd: SEO, GEO/AEO & Agentic Site Scan",
+	"description": "Zero-auth homepage SEO, GEO/AEO, and Agentic audit with fixes and RoboWrite brief previews.",
+	"version": "0.1.0",
+	"websiteUrl": "https://www.roboad.ai",
+	"repository": {
+		"url": "https://github.com/RoboAdApp/roboad-plugin",
+		"source": "github"
+	},
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://mcp.roboad.ai/mcp"
+		}
+	]
+}

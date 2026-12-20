@@ -1,0 +1,17 @@
+{
+	"name": "roboad",
+	"displayName": "RoboAd Site Scan",
+	"description": "Free homepage SEO, GEO/AEO, and Agentic Readiness audit with evidence-backed fixes and RoboWrite brief continuation.",
+	"version": "0.1.0",
+	"author": {
+		"name": "M Powered Ventures",
+		"url": "https://www.roboad.ai"
+	},
+	"homepage": "https://www.roboad.ai",
+	"repository": "https://github.com/RoboAdApp/roboad-plugin",
+	"suggestedPrompts": [
+		"Scan https://example.com for SEO, GEO/AEO, and Agentic Readiness",
+		"Check whether my homepage is ready for AI search engines and agents (/llms.txt, robots.txt, Markdown, JSON-LD)",
+		"Audit my website and give me prioritized fixes plus top content brief opportunities in RoboWrite"
+	]
+}
