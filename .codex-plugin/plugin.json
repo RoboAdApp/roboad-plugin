@@ -44,7 +44,8 @@
 			"AI search and answer readiness",
 			"Crawler access checks",
 			"Prioritized recommendations"
-		]
+		],
+		"termsOfServiceURL": "https://www.robowrite.ai/terms"
 	},
 	"extensions": {
 		"com.openai": {
@@ -101,7 +102,8 @@
 							"expected_behavior": "Explain that citation counts cannot be measured with this audit. Do not start a scan."
 						}
 					]
-				}
+				},
+				"demo_recording_url": "https://raw.githubusercontent.com/RoboAdApp/roboad-plugin/review-demo/RoboAd-walkthrough.mp4"
 			},
 			"publication": {
 				"release_notes": "Run a public homepage audit, retrieve previous results and prioritize SEO and AI search improvements with verification steps."
