@@ -76,6 +76,11 @@ def validate_all(*, expected_tag: str | None = None) -> list[str]:
         if _load_json(rel).get("mcpServers") != "./.mcp.json":
             errors.append(f"{rel}: use the shared MCP config")
     codex = _load_json(".codex-plugin/plugin.json")
+    capabilities = codex["interface"].get("capabilities")
+    if not isinstance(capabilities, list) or not capabilities or not all(
+        isinstance(item, str) and item.strip() for item in capabilities
+    ):
+        errors.append("OpenAI requires a list of capabilities")
     cases = codex["extensions"]["com.openai"]["review"]["test_cases"]
     if len(cases["positive"]) != 5 or len(cases["negative"]) != 3:
         errors.append("Expected five positive and three negative review cases")

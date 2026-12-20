@@ -37,6 +37,13 @@
 			"Audit my public homepage for SEO and AI search readiness.",
 			"What should I fix first on my homepage, and how can I verify each change?",
 			"Check the saved homepage report for AI crawler access."
+		],
+		"capabilities": [
+			"Public homepage audits",
+			"Technical SEO",
+			"AI search and answer readiness",
+			"Crawler access checks",
+			"Prioritized recommendations"
 		]
 	},
 	"extensions": {
