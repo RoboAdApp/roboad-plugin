@@ -1,0 +1,24 @@
+{
+	"name": "roboad",
+	"displayName": "RoboAd Site Scan",
+	"description": "Audit a public homepage for SEO and AI search readiness. Prioritize fixes and verify changes.",
+	"author": {
+		"name": "M Powered Ventures",
+		"email": "hello@roboad.ai"
+	},
+	"homepage": "https://www.roboad.ai",
+	"keywords": [
+		"roboad",
+		"robowrite",
+		"seo",
+		"geo",
+		"aeo",
+		"agentic-readiness",
+		"llms-txt",
+		"site-audit",
+		"content-marketing"
+	],
+	"version": "0.1.0",
+	"license": "MIT",
+	"repository": "https://github.com/RoboAdApp/roboad-plugin"
+}
