@@ -21,10 +21,10 @@
 	"license": "MIT",
 	"repository": "https://github.com/RoboAdApp/roboad-plugin",
 	"skills": "./skills/",
-	"mcpServers": "./.mcp.json",
+	"mcpServers": "./mcp.codex.json",
 	"interface": {
 		"displayName": "RoboAd Site Scan",
-		"shortDescription": "Audit homepage SEO and AI search readiness",
+		"shortDescription": "Check homepage SEO and GEO",
 		"longDescription": "Check how a public homepage supports search engines, AI answers and automated discovery. Review available evidence about crawler access, structured data and content, then prioritize changes and verification steps. Results can be public and indexed. The scan covers the homepage and discovery files. It cannot measure rankings, traffic or AI citations.",
 		"developerName": "M Powered Ventures",
 		"category": "Productivity",

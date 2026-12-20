@@ -10,7 +10,7 @@ class ValidateManifestsTest(unittest.TestCase):
 
     def test_rejects_extra_servers_or_credentials(self) -> None:
         original = manifests._load_json
-        for manifest in (".mcp.json", "mcp_config.json", "gemini-extension.json"):
+        for manifest in ("mcp.codex.json", ".mcp.json", "mcp_config.json", "gemini-extension.json"):
             def tamper(path):
                 data = original(path)
                 if path == manifest:

@@ -8,7 +8,7 @@ from validate_manifests import ROOT, validate_all
 
 FILES = (
     ".codex-plugin/plugin.json",
-    ".mcp.json",
+    "mcp.codex.json",
     "assets/roboad-r.png",
     "skills/roboad-site-scan/SKILL.md",
     "LICENSE",

@@ -1,0 +1,15 @@
+{
+	"mcpServers": {
+		"roboad": {
+			"type": "http",
+			"url": "https://mcp.roboad.ai/mcp",
+			"extensions": {
+				"com.openai": {
+					"auth": {
+						"type": "none"
+					}
+				}
+			}
+		}
+	}
+}

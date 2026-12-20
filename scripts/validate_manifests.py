@@ -65,17 +65,22 @@ def validate_all(*, expected_tag: str | None = None) -> list[str]:
                 f"Tag {expected_tag!r} does not match manifest versions {sorted(unique_versions)}"
             )
 
-    for rel in (".mcp.json", "mcp_config.json", "gemini-extension.json"):
+    for rel in (".mcp.json", "mcp_config.json", "gemini-extension.json", "mcp.codex.json"):
         expected = {"url": EXPECTED_MCP_URL}
         if rel != "mcp_config.json":
             expected["type"] = "http"
+        if rel == "mcp.codex.json":
+            expected["extensions"] = {"com.openai": {"auth": {"type": "none"}}}
         if _load_json(rel).get("mcpServers") != {"roboad": expected}:
             errors.append(f"{rel}: expected only the public RoboAd server without credentials")
 
     for rel in (".codex-plugin/plugin.json", ".grok-plugin/plugin.json"):
-        if _load_json(rel).get("mcpServers") != "./.mcp.json":
-            errors.append(f"{rel}: use the shared MCP config")
+        config = "./mcp.codex.json" if rel.startswith(".codex-plugin") else "./.mcp.json"
+        if _load_json(rel).get("mcpServers") != config:
+            errors.append(f"{rel}: use {config}")
     codex = _load_json(".codex-plugin/plugin.json")
+    if len(codex["interface"]["shortDescription"]) > 30:
+        errors.append("OpenAI subtitle must be 30 characters or fewer")
     capabilities = codex["interface"].get("capabilities")
     if not isinstance(capabilities, list) or not capabilities or not all(
         isinstance(item, str) and item.strip() for item in capabilities
